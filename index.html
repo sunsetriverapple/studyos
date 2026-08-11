@@ -1,0 +1,3262 @@
+Yep 💙 Here is the **full corrected version** with the dark-blue theme built in from the start. I also fixed a few small things from the previous version, including the notes element ID conflict and theme behavior.
+
+Save this as **`index.html`** and replace your old code with it.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudyOS 💙</title>
+
+<style>
+/* =====================================================
+   STUDYOS — DARK BLUE THEME
+===================================================== */
+
+:root {
+    --bg: #07111f;
+    --bg2: #0a1728;
+
+    --card: rgba(13, 27, 42, 0.94);
+    --card-hover: #10243a;
+
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+
+    --border: #1e3a5f;
+
+    --primary: #3b82f6;
+    --secondary: #60a5fa;
+    --cyan: #38bdf8;
+
+    --green: #34d399;
+    --yellow: #fbbf24;
+    --red: #fb7185;
+
+    --shadow:
+        0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(59, 130, 246, 0.16),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(56, 189, 248, 0.09),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #050d18,
+            #07111f 50%,
+            #09182b
+        );
+
+    background-attachment: fixed;
+
+    color: var(--text);
+    min-height: 100vh;
+
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =====================================================
+   APP
+===================================================== */
+
+.app {
+    min-height: 100vh;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+    width: 250px;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    padding: 26px 18px;
+
+    background:
+        rgba(5, 16, 30, 0.92);
+
+    backdrop-filter: blur(25px);
+
+    border-right:
+        1px solid var(--border);
+
+    z-index: 20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 24px;
+    font-weight: 950;
+
+    margin-bottom: 38px;
+}
+
+.logo span {
+    background:
+        linear-gradient(
+            90deg,
+            #60a5fa,
+            #38bdf8
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav button {
+    width: 100%;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    padding: 13px 15px;
+
+    border-radius: 14px;
+
+    text-align: left;
+
+    font-weight: 750;
+
+    transition:
+        0.2s ease;
+}
+
+.nav button:hover,
+.nav button.active {
+    background:
+        rgba(59, 130, 246, 0.13);
+
+    color:
+        var(--secondary);
+
+    transform:
+        translateX(3px);
+}
+
+.sidebar-bottom {
+    position: absolute;
+
+    left: 18px;
+    right: 18px;
+    bottom: 25px;
+}
+
+.xp-mini {
+    padding: 16px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(13, 27, 42, 0.85);
+
+    border:
+        1px solid var(--border);
+
+    box-shadow:
+        var(--shadow);
+}
+
+.xp-mini small {
+    color: var(--muted);
+}
+
+.xp-mini strong {
+    display: block;
+
+    font-size: 21px;
+
+    margin-top: 5px;
+}
+
+.xp-bar {
+    height: 7px;
+
+    background:
+        #13273d;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-top: 11px;
+}
+
+.xp-fill {
+    height: 100%;
+
+    width: 0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #38bdf8
+        );
+
+    border-radius: 20px;
+
+    transition:
+        width 0.5s ease;
+}
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main {
+    margin-left: 250px;
+
+    width:
+        calc(100% - 250px);
+
+    padding: 30px;
+}
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.topbar {
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    gap: 20px;
+
+    margin-bottom: 26px;
+}
+
+.greeting h1 {
+    font-size:
+        clamp(27px, 4vw, 40px);
+
+    font-weight: 950;
+
+    letter-spacing:
+        -1.5px;
+}
+
+.greeting p {
+    color:
+        var(--muted);
+
+    margin-top: 5px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        rgba(13, 27, 42, 0.85);
+
+    color:
+        var(--text);
+
+    transition:
+        0.2s;
+
+    box-shadow:
+        var(--shadow);
+}
+
+.icon-btn:hover {
+    transform:
+        translateY(-2px);
+
+    border-color:
+        var(--primary);
+
+    background:
+        rgba(59, 130, 246, 0.12);
+}
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(12, 1fr);
+
+    gap: 18px;
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.card {
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        24px;
+
+    padding:
+        23px;
+
+    box-shadow:
+        var(--shadow);
+
+    backdrop-filter:
+        blur(20px);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.card:hover {
+    transform:
+        translateY(-2px);
+
+    border-color:
+        #28547f;
+}
+
+.card h2 {
+    font-size:
+        19px;
+
+    font-weight:
+        850;
+
+    margin-bottom:
+        5px;
+}
+
+.card-sub {
+    color:
+        var(--muted);
+
+    font-size:
+        14px;
+}
+
+/* =====================================================
+   EXAM CARD
+===================================================== */
+
+.exam-card {
+    grid-column:
+        span 8;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0b2a4a,
+            #123e68
+        );
+
+    color:
+        white;
+
+    position:
+        relative;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid #205582;
+}
+
+.exam-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    right: -80px;
+    top: -80px;
+
+    background:
+        rgba(56, 189, 248, 0.12);
+
+    border-radius:
+        50%;
+}
+
+.exam-card::after {
+    content: "📚";
+
+    position: absolute;
+
+    right: 24px;
+    bottom: -25px;
+
+    font-size:
+        110px;
+
+    opacity:
+        0.12;
+}
+
+.exam-title {
+    font-size:
+        13px;
+
+    font-weight:
+        800;
+
+    opacity:
+        0.8;
+
+    position:
+        relative;
+
+    z-index:
+        1;
+}
+
+.exam-date {
+    margin-top:
+        8px;
+
+    font-size:
+        26px;
+
+    font-weight:
+        900;
+
+    position:
+        relative;
+
+    z-index:
+        1;
+}
+
+.countdown {
+    display:
+        flex;
+
+    gap:
+        12px;
+
+    margin-top:
+        20px;
+
+    position:
+        relative;
+
+    z-index:
+        1;
+}
+
+.count-box {
+    min-width:
+        72px;
+
+    padding:
+        10px;
+
+    border-radius:
+        15px;
+
+    background:
+        rgba(255,255,255,0.1);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.1);
+
+    text-align:
+        center;
+}
+
+.count-box strong {
+    display:
+        block;
+
+    font-size:
+        25px;
+}
+
+.count-box span {
+    font-size:
+        10px;
+
+    opacity:
+        0.75;
+}
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+.stat-card {
+    grid-column:
+        span 4;
+}
+
+.stat-number {
+    font-size:
+        43px;
+
+    font-weight:
+        950;
+
+    margin:
+        13px 0;
+}
+
+.progress {
+    height:
+        10px;
+
+    background:
+        #13273d;
+
+    border-radius:
+        20px;
+
+    overflow:
+        hidden;
+}
+
+.progress-fill {
+    height:
+        100%;
+
+    width:
+        0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #38bdf8
+        );
+
+    transition:
+        width 0.6s ease;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.primary-btn {
+    padding:
+        12px 18px;
+
+    border:
+        none;
+
+    border-radius:
+        13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    color:
+        white;
+
+    font-weight:
+        850;
+
+    transition:
+        0.2s;
+
+    box-shadow:
+        0 8px 20px
+        rgba(37, 99, 235, 0.2);
+}
+
+.primary-btn:hover {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(37, 99, 235, 0.35);
+}
+
+.secondary-btn {
+    padding:
+        12px 18px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        13px;
+
+    background:
+        rgba(59, 130, 246, 0.08);
+
+    color:
+        var(--secondary);
+
+    font-weight:
+        850;
+
+    transition:
+        0.2s;
+}
+
+.secondary-btn:hover {
+    background:
+        rgba(59, 130, 246, 0.16);
+}
+
+/* =====================================================
+   COACH
+===================================================== */
+
+.coach-card {
+    grid-column:
+        span 5;
+}
+
+.coach-message {
+    font-size:
+        17px;
+
+    line-height:
+        1.55;
+
+    font-weight:
+        750;
+
+    margin:
+        18px 0;
+}
+
+/* =====================================================
+   BREAK CARD
+===================================================== */
+
+.break-card {
+    grid-column:
+        span 7;
+}
+
+.break-content {
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        20px;
+
+    margin-top:
+        17px;
+}
+
+.break-emoji {
+    width:
+        82px;
+
+    height:
+        82px;
+
+    flex-shrink:
+        0;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border-radius:
+        22px;
+
+    background:
+        rgba(251, 191, 36, 0.1);
+
+    border:
+        1px solid
+        rgba(251, 191, 36, 0.18);
+
+    font-size:
+        40px;
+}
+
+.break-text {
+    flex:
+        1;
+}
+
+.break-text h3 {
+    margin-bottom:
+        5px;
+}
+
+.break-text p {
+    color:
+        var(--muted);
+
+    line-height:
+        1.5;
+}
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+.timer-card {
+    grid-column:
+        span 7;
+
+    text-align:
+        center;
+}
+
+.timer-mode {
+    color:
+        var(--cyan);
+
+    font-weight:
+        900;
+
+    font-size:
+        12px;
+
+    letter-spacing:
+        1.5px;
+
+    text-transform:
+        uppercase;
+}
+
+.timer-display {
+    font-size:
+        clamp(55px, 8vw, 90px);
+
+    font-weight:
+        950;
+
+    letter-spacing:
+        -4px;
+
+    margin:
+        14px 0 18px;
+}
+
+.timer-controls {
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    gap:
+        10px;
+
+    flex-wrap:
+        wrap;
+}
+
+/* =====================================================
+   SUBJECTS
+===================================================== */
+
+.subject-card {
+    grid-column:
+        span 5;
+}
+
+.subject-list {
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        10px;
+
+    margin-top:
+        17px;
+}
+
+.subject {
+    padding:
+        13px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        16px;
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    transition:
+        0.2s;
+}
+
+.subject:hover {
+    background:
+        var(--card-hover);
+
+    border-color:
+        #28547f;
+}
+
+.subject-left {
+    display:
+        flex;
+
+    gap:
+        12px;
+
+    align-items:
+        center;
+}
+
+.subject-icon {
+    width:
+        40px;
+
+    height:
+        40px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border-radius:
+        12px;
+
+    background:
+        rgba(59,130,246,0.1);
+}
+
+.subject-name {
+    font-weight:
+        800;
+}
+
+.subject-progress {
+    color:
+        var(--muted);
+
+    font-size:
+        12px;
+
+    margin-top:
+        2px;
+}
+
+/* =====================================================
+   NOTES
+===================================================== */
+
+.notes-card {
+    grid-column:
+        span 7;
+}
+
+#notesInput {
+    width:
+        100%;
+
+    min-height:
+        170px;
+
+    resize:
+        vertical;
+
+    margin-top:
+        16px;
+
+    padding:
+        15px;
+
+    border-radius:
+        15px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        #081625;
+
+    color:
+        var(--text);
+
+    outline:
+        none;
+
+    transition:
+        0.2s;
+}
+
+#notesInput:focus {
+    border-color:
+        var(--primary);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(59,130,246,0.1);
+}
+
+/* =====================================================
+   PRACTICE
+===================================================== */
+
+.practice-card {
+    grid-column:
+        span 12;
+}
+
+.chapter-select {
+    display:
+        flex;
+
+    gap:
+        10px;
+
+    margin-top:
+        18px;
+}
+
+select {
+    padding:
+        12px 14px;
+
+    border-radius:
+        13px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        #081625;
+
+    color:
+        var(--text);
+
+    outline:
+        none;
+
+    min-width:
+        240px;
+}
+
+select:focus {
+    border-color:
+        var(--primary);
+}
+
+.chapter-grid {
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(220px, 1fr)
+        );
+
+    gap:
+        12px;
+
+    margin-top:
+        18px;
+}
+
+.chapter {
+    padding:
+        16px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        17px;
+
+    background:
+        rgba(9, 23, 40, 0.8);
+
+    transition:
+        0.2s;
+}
+
+.chapter:hover {
+    border-color:
+        var(--primary);
+
+    transform:
+        translateY(-2px);
+}
+
+.chapter.completed {
+    border-color:
+        var(--green);
+
+    background:
+        rgba(52,211,153,0.06);
+}
+
+.chapter-title {
+    font-weight:
+        800;
+
+    line-height:
+        1.4;
+
+    min-height:
+        42px;
+}
+
+.chapter-status {
+    color:
+        var(--muted);
+
+    font-size:
+        12px;
+
+    margin-top:
+        7px;
+}
+
+.chapter button {
+    width:
+        100%;
+
+    margin-top:
+        12px;
+
+    padding:
+        9px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        10px;
+
+    background:
+        rgba(59,130,246,0.08);
+
+    color:
+        var(--secondary);
+
+    font-weight:
+        800;
+}
+
+.chapter.completed button {
+    color:
+        var(--green);
+}
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+.modal {
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    display:
+        none;
+
+    place-items:
+        center;
+
+    padding:
+        20px;
+
+    background:
+        rgba(0,0,0,0.7);
+
+    backdrop-filter:
+        blur(8px);
+
+    z-index:
+        100;
+}
+
+.modal.show {
+    display:
+        grid;
+}
+
+.modal-box {
+    width:
+        min(500px, 100%);
+
+    padding:
+        26px;
+
+    border-radius:
+        25px;
+
+    background:
+        #0b1b2c;
+
+    border:
+        1px solid var(--border);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,0.5);
+}
+
+.modal-box input {
+    width:
+        100%;
+
+    margin:
+        17px 0;
+
+    padding:
+        13px;
+
+    border-radius:
+        12px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        #081625;
+
+    color:
+        var(--text);
+
+    outline:
+        none;
+}
+
+.modal-box input:focus {
+    border-color:
+        var(--primary);
+}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast {
+    position:
+        fixed;
+
+    right:
+        25px;
+
+    bottom:
+        25px;
+
+    padding:
+        14px 20px;
+
+    border-radius:
+        15px;
+
+    background:
+        #e2e8f0;
+
+    color:
+        #07111f;
+
+    font-weight:
+        850;
+
+    transform:
+        translateY(120px);
+
+    transition:
+        0.3s;
+
+    z-index:
+        200;
+
+    box-shadow:
+        var(--shadow);
+}
+
+.toast.show {
+    transform:
+        translateY(0);
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+.mobile-nav {
+    display:
+        none;
+}
+
+@media (max-width: 950px) {
+
+    .sidebar {
+        display:
+            none;
+    }
+
+    .main {
+        margin-left:
+            0;
+
+        width:
+            100%;
+
+        padding:
+            20px;
+
+        padding-bottom:
+            90px;
+    }
+
+    .exam-card,
+    .stat-card,
+    .coach-card,
+    .break-card,
+    .timer-card,
+    .subject-card,
+    .notes-card,
+    .practice-card {
+        grid-column:
+            span 12;
+    }
+
+    .mobile-nav {
+        display:
+            flex;
+
+        position:
+            fixed;
+
+        bottom:
+            0;
+
+        left:
+            0;
+
+        right:
+            0;
+
+        height:
+            67px;
+
+        background:
+            rgba(5,16,30,0.95);
+
+        backdrop-filter:
+            blur(20px);
+
+        border-top:
+            1px solid var(--border);
+
+        justify-content:
+            space-around;
+
+        align-items:
+            center;
+
+        z-index:
+            50;
+    }
+
+    .mobile-nav button {
+        background:
+            transparent;
+
+        border:
+            none;
+
+        color:
+            var(--muted);
+
+        font-size:
+            21px;
+
+        padding:
+            10px;
+    }
+
+    .mobile-nav button:hover {
+        color:
+            var(--cyan);
+    }
+}
+
+@media (max-width: 550px) {
+
+    .main {
+        padding:
+            15px;
+
+        padding-bottom:
+            85px;
+    }
+
+    .card {
+        padding:
+            18px;
+
+        border-radius:
+            20px;
+    }
+
+    .topbar {
+        align-items:
+            flex-start;
+    }
+
+    .greeting h1 {
+        font-size:
+            27px;
+    }
+
+    .countdown {
+        gap:
+            7px;
+    }
+
+    .count-box {
+        min-width:
+            58px;
+
+        padding:
+            8px 5px;
+    }
+
+    .count-box strong {
+        font-size:
+            21px;
+    }
+
+    .break-content {
+        align-items:
+            flex-start;
+    }
+
+    .break-emoji {
+        width:
+            65px;
+
+        height:
+            65px;
+
+        font-size:
+            31px;
+    }
+
+    select {
+        width:
+            100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- ===================================================
+     SIDEBAR
+=================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        🚀 <span>StudyOS</span>
+    </div>
+
+    <nav class="nav">
+
+        <button class="active"
+                onclick="scrollToSection('dashboard')">
+            🏠 Dashboard
+        </button>
+
+        <button onclick="scrollToSection('practice')">
+            📚 Practice
+        </button>
+
+        <button onclick="scrollToSection('timer')">
+            ⏱️ Focus Timer
+        </button>
+
+        <button onclick="scrollToSection('subjects')">
+            📖 Subjects
+        </button>
+
+        <button onclick="scrollToSection('notes')">
+            📝 Notes
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="xp-mini">
+
+            <small>🔥 Academic XP</small>
+
+            <strong id="xpText">
+                0 XP
+            </strong>
+
+            <div class="xp-bar">
+                <div class="xp-fill"
+                     id="xpFill">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- ===================================================
+     MAIN
+=================================================== -->
+
+<main class="main">
+
+<section id="dashboard">
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <div class="greeting">
+
+            <h1 id="greeting">
+                Hey bestie 👋
+            </h1>
+
+            <p id="coachSubtitle">
+                Let's pretend the syllabus isn't terrifying.
+            </p>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="icon-btn"
+                    onclick="toggleTheme()"
+                    title="Toggle theme">
+                🌙
+            </button>
+
+            <button class="icon-btn"
+                    onclick="openExamModal()"
+                    title="Set exam date">
+                📅
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="grid">
+
+        <!-- =================================================
+             EXAM COUNTDOWN
+        ================================================= -->
+
+        <div class="card exam-card">
+
+            <div class="exam-title">
+                🚨 NEXT EXAM
+            </div>
+
+            <div class="exam-date"
+                 id="examDateText">
+                No exam date set
+            </div>
+
+            <div class="countdown">
+
+                <div class="count-box">
+                    <strong id="days">--</strong>
+                    <span>DAYS</span>
+                </div>
+
+                <div class="count-box">
+                    <strong id="hours">--</strong>
+                    <span>HOURS</span>
+                </div>
+
+                <div class="count-box">
+                    <strong id="minutes">--</strong>
+                    <span>MIN</span>
+                </div>
+
+                <div class="count-box">
+                    <strong id="seconds">--</strong>
+                    <span>SEC</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PROGRESS
+        ================================================= -->
+
+        <div class="card stat-card">
+
+            <h2>
+                🔥 Your Progress
+            </h2>
+
+            <p class="card-sub">
+                Slowly becoming an academic weapon.
+            </p>
+
+            <div class="stat-number"
+                 id="progressNumber">
+                0%
+            </div>
+
+            <div class="progress">
+
+                <div class="progress-fill"
+                     id="overallProgress">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             STUDY COACH
+        ================================================= -->
+
+        <div class="card coach-card">
+
+            <h2>
+                🧠 Gen-Z Study Coach
+            </h2>
+
+            <p class="card-sub">
+                Unfortunately, I'm about to make you study.
+            </p>
+
+            <div class="coach-message"
+                 id="coachMessage">
+                Loading questionable wisdom...
+            </div>
+
+            <button class="primary-btn"
+                    onclick="newCoachMessage()">
+                🎲 New motivation
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             BREAK PROMPT
+        ================================================= -->
+
+        <div class="card break-card">
+
+            <h2>
+                🍿 Your Study Break
+            </h2>
+
+            <p class="card-sub">
+                Because your brain deserves compensation.
+            </p>
+
+            <div class="break-content">
+
+                <div class="break-emoji"
+                     id="breakEmoji">
+                    🍪
+                </div>
+
+                <div class="break-text">
+
+                    <h3 id="breakTitle">
+                        SNACK BREAK
+                    </h3>
+
+                    <p id="breakText">
+                        Your brain has requested biscuits.
+                        This is non-negotiable.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div style="
+                margin-top:18px;
+                display:flex;
+                gap:10px;
+                flex-wrap:wrap;
+            ">
+
+                <button class="primary-btn"
+                        onclick="startBreak()">
+                    ⏱️ Start break
+                </button>
+
+                <button class="secondary-btn"
+                        onclick="newBreak()">
+                    🎲 Another one
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FOCUS TIMER
+        ================================================= -->
+
+        <div class="card timer-card"
+             id="timer">
+
+            <div class="timer-mode"
+                 id="timerMode">
+                Focus Mode
+            </div>
+
+            <div class="timer-display"
+                 id="timerDisplay">
+                25:00
+            </div>
+
+            <div class="timer-controls">
+
+                <button class="primary-btn"
+                        onclick="startTimer()">
+                    ▶ Start
+                </button>
+
+                <button class="secondary-btn"
+                        onclick="pauseTimer()">
+                    ⏸ Pause
+                </button>
+
+                <button class="secondary-btn"
+                        onclick="resetTimer()">
+                    ↻ Reset
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             SUBJECTS
+        ================================================= -->
+
+        <div class="card subject-card"
+             id="subjects">
+
+            <h2>
+                📚 Subjects
+            </h2>
+
+            <p class="card-sub">
+                Your academic battlefield.
+            </p>
+
+            <div class="subject-list"
+                 id="subjectList">
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             NOTES
+        ================================================= -->
+
+        <div class="card notes-card"
+             id="notes">
+
+            <h2>
+                📝 Quick Notes
+            </h2>
+
+            <p class="card-sub">
+                Random thoughts that you swear you'll remember later.
+            </p>
+
+            <textarea
+                id="notesInput"
+                placeholder="Write something useful here..."
+                oninput="saveNotes()">
+            </textarea>
+
+        </div>
+
+
+        <!-- =================================================
+             PRACTICE
+        ================================================= -->
+
+        <div class="card practice-card"
+             id="practice">
+
+            <h2>
+                🎯 Practice Arena
+            </h2>
+
+            <p class="card-sub">
+                Pick a subject and destroy some chapters.
+            </p>
+
+            <div class="chapter-select">
+
+                <select id="subjectSelect"
+                        onchange="renderChapters()">
+                </select>
+
+            </div>
+
+            <div class="chapter-grid"
+                 id="chapterGrid">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<div class="mobile-nav">
+
+    <button onclick="scrollToSection('dashboard')">
+        🏠
+    </button>
+
+    <button onclick="scrollToSection('practice')">
+        📚
+    </button>
+
+    <button onclick="scrollToSection('timer')">
+        ⏱️
+    </button>
+
+    <button onclick="scrollToSection('subjects')">
+        📖
+    </button>
+
+    <button onclick="scrollToSection('notes')">
+        📝
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     EXAM MODAL
+===================================================== -->
+
+<div class="modal"
+     id="examModal">
+
+    <div class="modal-box">
+
+        <h2>
+            📅 Set your next exam
+        </h2>
+
+        <p class="card-sub"
+           style="margin-top:5px;">
+            Don't worry. I won't judge the date. 😭
+        </p>
+
+        <input type="datetime-local"
+               id="examInput">
+
+        <div style="
+            display:flex;
+            gap:10px;
+        ">
+
+            <button class="primary-btn"
+                    onclick="saveExamDate()">
+                Save date
+            </button>
+
+            <button class="secondary-btn"
+                    onclick="closeExamModal()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     BREAK MODAL
+===================================================== -->
+
+<div class="modal"
+     id="breakModal">
+
+    <div class="modal-box"
+         style="text-align:center;">
+
+        <div style="font-size:60px;">
+            🍿
+        </div>
+
+        <h2>
+            Break time!
+        </h2>
+
+        <p id="breakTimerDisplay"
+           style="
+               font-size:55px;
+               font-weight:950;
+               margin:15px;
+           ">
+            10:00
+        </p>
+
+        <p class="card-sub">
+            Go touch grass. Literally.
+        </p>
+
+        <button class="primary-btn"
+                style="margin-top:20px;"
+                onclick="stopBreak()">
+            I'm back 😤
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div class="toast"
+     id="toast">
+    Nice 😎
+</div>
+
+
+<script>
+
+/* =====================================================
+   NCERT CLASS 10 DATA
+===================================================== */
+
+const subjects = {
+
+    "Mathematics": [
+        "Real Numbers",
+        "Polynomials",
+        "Pair of Linear Equations in Two Variables",
+        "Quadratic Equations",
+        "Arithmetic Progressions",
+        "Triangles",
+        "Coordinate Geometry",
+        "Introduction to Trigonometry",
+        "Some Applications of Trigonometry",
+        "Circles",
+        "Areas Related to Circles",
+        "Surface Areas and Volumes",
+        "Statistics",
+        "Probability"
+    ],
+
+    "Science": [
+        "Chemical Reactions and Equations",
+        "Acids, Bases and Salts",
+        "Metals and Non-metals",
+        "Carbon and Its Compounds",
+        "Life Processes",
+        "Control and Coordination",
+        "How Do Organisms Reproduce?",
+        "Heredity",
+        "Light – Reflection and Refraction",
+        "The Human Eye and the Colourful World",
+        "Electricity",
+        "Magnetic Effects of Electric Current",
+        "Our Environment"
+    ],
+
+    "Social Science": [
+        "The Rise of Nationalism in Europe",
+        "Nationalism in India",
+        "The Making of a Global World",
+        "The Age of Industrialisation",
+        "Print Culture and the Modern World",
+        "Resources and Development",
+        "Forest and Wildlife Resources",
+        "Water Resources",
+        "Agriculture",
+        "Minerals and Energy Resources",
+        "Manufacturing Industries",
+        "Lifelines of National Economy",
+        "Power Sharing",
+        "Federalism",
+        "Gender, Religion and Caste",
+        "Political Parties",
+        "Outcomes of Democracy",
+        "Development",
+        "Sectors of the Indian Economy",
+        "Money and Credit",
+        "Globalisation and the Indian Economy",
+        "Consumer Rights"
+    ],
+
+    "English": [
+        "A Letter to God",
+        "Nelson Mandela – Long Walk to Freedom",
+        "Two Stories About Flying",
+        "From the Diary of Anne Frank",
+        "Glimpses of India",
+        "Mijbil the Otter",
+        "Madam Rides the Bus",
+        "The Sermon at Benares",
+        "The Proposal",
+        "Dust of Snow",
+        "Fire and Ice",
+        "A Tiger in the Zoo",
+        "How to Tell Wild Animals",
+        "The Ball Poem",
+        "Amanda!",
+        "Animals",
+        "The Trees",
+        "Fog",
+        "The Tale of Custard the Dragon",
+        "For Anne Gregory"
+    ],
+
+    "Hindi": [
+        "सूरदास",
+        "राम-लक्ष्मण-परशुराम संवाद",
+        "आत्मकथ्य",
+        "उत्साह और अट नहीं रही",
+        "यह दंतुरित मुस्कान और फसल",
+        "संगतकार",
+        "नेताजी का चश्मा",
+        "बालगोबिन भगत",
+        "लखनवी अंदाज़",
+        "मानवीय करुणा की दिव्य चमक",
+        "एक कहानी यह भी",
+        "स्त्री शिक्षा के विरोधी कुतर्कों का खंडन",
+        "नौबतखाने में इबादत",
+        "संस्कृति"
+    ],
+
+    "Information Technology": [
+        "Digital Documentation",
+        "Electronic Spreadsheet",
+        "Database Management System",
+        "Web Applications and Security"
+    ]
+
+};
+
+
+/* =====================================================
+   ICONS
+===================================================== */
+
+const subjectIcons = {
+
+    "Mathematics": "📐",
+    "Science": "🔬",
+    "Social Science": "🌍",
+    "English": "📖",
+    "Hindi": "🪷",
+    "Information Technology": "💻"
+
+};
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+const defaultState = {
+
+    completed: {},
+    xp: 0,
+    examDate: "",
+    notes: ""
+
+};
+
+let state =
+    JSON.parse(
+        localStorage.getItem("studyOS")
+    ) || defaultState;
+
+
+/* =====================================================
+   STORAGE
+===================================================== */
+
+function saveState() {
+
+    localStorage.setItem(
+        "studyOS",
+        JSON.stringify(state)
+    );
+
+    updateDashboard();
+}
+
+
+/* =====================================================
+   THEME
+===================================================== */
+
+function toggleTheme() {
+
+    /*
+       StudyOS is intentionally kept dark-blue.
+       This button now simply gives a small visual
+       feedback instead of changing the whole palette.
+    */
+
+    document.body.animate(
+        [
+            {
+                filter:
+                    "brightness(1)"
+            },
+            {
+                filter:
+                    "brightness(1.25)"
+            },
+            {
+                filter:
+                    "brightness(1)"
+            }
+        ],
+        {
+            duration: 350
+        }
+    );
+
+    showToast(
+        "Dark blue supremacy 💙"
+    );
+}
+
+
+/* =====================================================
+   EXAM DATE
+===================================================== */
+
+function openExamModal() {
+
+    document
+        .getElementById("examModal")
+        .classList.add("show");
+
+    document
+        .getElementById("examInput")
+        .value =
+        state.examDate || "";
+}
+
+
+function closeExamModal() {
+
+    document
+        .getElementById("examModal")
+        .classList.remove("show");
+}
+
+
+function saveExamDate() {
+
+    const value =
+        document.getElementById(
+            "examInput"
+        ).value;
+
+    if (!value) {
+
+        showToast(
+            "Pick a date first 😭"
+        );
+
+        return;
+    }
+
+    const selectedDate =
+        new Date(value);
+
+    if (
+        selectedDate.getTime()
+        <= Date.now()
+    ) {
+
+        showToast(
+            "Bestie... that exam date already happened 💀"
+        );
+
+        return;
+    }
+
+    state.examDate = value;
+
+    saveState();
+
+    closeExamModal();
+
+    updateCountdown();
+
+    newCoachMessage();
+
+    showToast(
+        "Exam date updated. LOCK IN 🔒"
+    );
+}
+
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+
+function updateCountdown() {
+
+    const dateText =
+        document.getElementById(
+            "examDateText"
+        );
+
+    if (!state.examDate) {
+
+        dateText.textContent =
+            "No exam date set";
+
+        ["days","hours","minutes","seconds"]
+            .forEach(id => {
+
+                document.getElementById(id)
+                    .textContent = "--";
+
+            });
+
+        return;
+    }
+
+    const exam =
+        new Date(
+            state.examDate
+        ).getTime();
+
+    const now =
+        Date.now();
+
+    const distance =
+        exam - now;
+
+    const date =
+        new Date(state.examDate);
+
+    dateText.textContent =
+        "Exam: " +
+        date.toLocaleString([], {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
+
+    if (distance <= 0) {
+
+        ["days","hours","minutes","seconds"]
+            .forEach(id => {
+
+                document.getElementById(id)
+                    .textContent = "0";
+
+            });
+
+        return;
+    }
+
+    const days =
+        Math.floor(
+            distance /
+            (1000 * 60 * 60 * 24)
+        );
+
+    const hours =
+        Math.floor(
+            (distance /
+                (1000 * 60 * 60))
+            % 24
+        );
+
+    const minutes =
+        Math.floor(
+            (distance /
+                (1000 * 60))
+            % 60
+        );
+
+    const seconds =
+        Math.floor(
+            (distance / 1000)
+            % 60
+        );
+
+    document.getElementById("days")
+        .textContent = days;
+
+    document.getElementById("hours")
+        .textContent = hours;
+
+    document.getElementById("minutes")
+        .textContent = minutes;
+
+    document.getElementById("seconds")
+        .textContent = seconds;
+}
+
+
+/* =====================================================
+   EXAM-AWARE COACH
+===================================================== */
+
+function getExamMessage() {
+
+    if (!state.examDate)
+        return null;
+
+    const difference =
+        new Date(state.examDate)
+        - new Date();
+
+    const days =
+        Math.ceil(
+            difference /
+            (1000 * 60 * 60 * 24)
+        );
+
+    if (days <= 0)
+        return "🚨 EXAM DAY. Breathe. Read carefully. You've got this.";
+
+    if (days === 1)
+        return "🚨 ONE DAY LEFT. We are no longer casually studying. LOCK. IN.";
+
+    if (days <= 3)
+        return `⚠️ ${days} days left. The syllabus is getting suspiciously close.`;
+
+    if (days <= 7)
+        return "🔥 Less than a week. Time to become academically dangerous.";
+
+    if (days <= 14)
+        return "📚 Two-week era. Consistency > panic.";
+
+    if (days <= 30)
+        return "👀 The exam is approaching. Future-you would appreciate some revision.";
+
+    return null;
+}
+
+
+const coachMessages = [
+
+    "You don't need motivation. You need to open the book. 😭",
+
+    "25 minutes of focus > 3 hours of pretending to study.",
+
+    "Your future self is begging you to study now.",
+
+    "Imagine opening the exam paper and knowing the answers. Cinema. 🎬",
+
+    "Academic weapon loading... please do not disturb. ⚔️",
+
+    "Put the phone down bestie. The chapter is not going to study itself.",
+
+    "One chapter at a time. We are NOT fighting the entire syllabus today.",
+
+    "You survived school. You can survive 25 minutes of revision.",
+
+    "Respectfully, stop reorganising your stationery and START STUDYING. 😭",
+
+    "Your notes are cute. Now actually read them.",
+
+    "POV: you studied consistently and exam day isn't terrifying.",
+
+    "The syllabus has chosen violence. Choose violence back. 📚",
+
+    "No academic weapon was created by scrolling for 4 hours.",
+
+    "Tiny progress is still progress. Keep going.",
+
+    "You got this. Probably. Definitely. We believe in you. 🫡"
+
+];
+
+
+function newCoachMessage() {
+
+    const examMessage =
+        getExamMessage();
+
+    const message =
+        examMessage ||
+        coachMessages[
+            Math.floor(
+                Math.random()
+                * coachMessages.length
+            )
+        ];
+
+    document.getElementById(
+        "coachMessage"
+    ).textContent =
+        message;
+}
+
+
+/* =====================================================
+   BREAK PROMPTS
+===================================================== */
+
+const breakPrompts = [
+
+    [
+        "🍪",
+        "SNACK BREAK",
+        "Your brain has requested biscuits. This is non-negotiable."
+    ],
+
+    [
+        "💧",
+        "HYDRATION CHECK",
+        "Bestie... when was the last time you drank water? Exactly."
+    ],
+
+    [
+        "🚶",
+        "TOUCH GRASS",
+        "Stand up. Walk around. Become a human again."
+    ],
+
+    [
+        "🎧",
+        "ONE SONG BREAK",
+        "Play ONE song. Not an entire 47-minute playlist. We know you."
+    ],
+
+    [
+        "🪑",
+        "STRETCH",
+        "Your back is currently shaped like a question mark. Fix it."
+    ],
+
+    [
+        "📱",
+        "PHONE JAIL",
+        "Put the phone down. Yes, THAT phone."
+    ],
+
+    [
+        "🧠",
+        "BRAIN LOADING",
+        "Your brain.exe has stopped responding. Take 5."
+    ],
+
+    [
+        "🪟",
+        "FRESH AIR",
+        "There is a world beyond NCERT. Go look at it."
+    ],
+
+    [
+        "😭",
+        "DELULU MOTIVATION",
+        "Imagine getting the exact question you studied. Cinema."
+    ],
+
+    [
+        "🏆",
+        "MAIN CHARACTER BREAK",
+        "You survived another study session. Dramatic hallway walk unlocked."
+    ],
+
+    [
+        "🐸",
+        "RANDOM BREAK",
+        "Congratulations. You are legally allowed to stare at the ceiling for 3 minutes."
+    ],
+
+    [
+        "📚",
+        "ACADEMIC WEAPON",
+        "One more chapter and you become mildly terrifying."
+    ],
+
+    [
+        "💀",
+        "EXAM REALITY CHECK",
+        "The exam is approaching. Unfortunately, it has not decided to cancel itself."
+    ],
+
+    [
+        "✨",
+        "TINY WIN",
+        "You studied today. That's already better than yesterday-you doing nothing."
+    ],
+
+    [
+        "🧃",
+        "SNACK TAX",
+        "Pay the snack tax. Return to studying."
+    ]
+
+];
+
+
+function newBreak() {
+
+    const item =
+        breakPrompts[
+            Math.floor(
+                Math.random()
+                * breakPrompts.length
+            )
+        ];
+
+    document.getElementById(
+        "breakEmoji"
+    ).textContent =
+        item[0];
+
+    document.getElementById(
+        "breakTitle"
+    ).textContent =
+        item[1];
+
+    document.getElementById(
+        "breakText"
+    ).textContent =
+        item[2];
+}
+
+
+/* =====================================================
+   BREAK TIMER
+===================================================== */
+
+let breakSeconds = 600;
+let breakInterval = null;
+
+
+function startBreak() {
+
+    breakSeconds = 600;
+
+    document
+        .getElementById("breakModal")
+        .classList.add("show");
+
+    updateBreakDisplay();
+
+    clearInterval(
+        breakInterval
+    );
+
+    breakInterval =
+        setInterval(() => {
+
+            breakSeconds--;
+
+            updateBreakDisplay();
+
+            if (
+                breakSeconds <= 0
+            ) {
+
+                clearInterval(
+                    breakInterval
+                );
+
+                showToast(
+                    "BREAK OVER 😭 BACK TO COOKING."
+                );
+
+                stopBreak();
+
+                newCoachMessage();
+            }
+
+        }, 1000);
+}
+
+
+function updateBreakDisplay() {
+
+    const min =
+        Math.floor(
+            breakSeconds / 60
+        );
+
+    const sec =
+        breakSeconds % 60;
+
+    document.getElementById(
+        "breakTimerDisplay"
+    ).textContent =
+        `${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+}
+
+
+function stopBreak() {
+
+    clearInterval(
+        breakInterval
+    );
+
+    document
+        .getElementById("breakModal")
+        .classList.remove("show");
+}
+
+
+/* =====================================================
+   FOCUS TIMER
+===================================================== */
+
+let timerSeconds = 1500;
+let timerInterval = null;
+let timerRunning = false;
+
+
+function updateTimerDisplay() {
+
+    const min =
+        Math.floor(
+            timerSeconds / 60
+        );
+
+    const sec =
+        timerSeconds % 60;
+
+    document.getElementById(
+        "timerDisplay"
+    ).textContent =
+        `${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+}
+
+
+function startTimer() {
+
+    if (timerRunning)
+        return;
+
+    timerRunning = true;
+
+    document.getElementById(
+        "timerMode"
+    ).textContent =
+        "🔥 LOCKED IN";
+
+
+    timerInterval =
+        setInterval(() => {
+
+            timerSeconds--;
+
+            updateTimerDisplay();
+
+            if (
+                timerSeconds <= 0
+            ) {
+
+                clearInterval(
+                    timerInterval
+                );
+
+                timerRunning = false;
+
+                timerSeconds = 1500;
+
+                addXP(25);
+
+                showToast(
+                    "🔥 YOU COOKED. +25 XP"
+                );
+
+                document.getElementById(
+                    "timerMode"
+                ).textContent =
+                    "Focus Mode";
+
+                updateTimerDisplay();
+
+                newCoachMessage();
+
+                newBreak();
+            }
+
+        }, 1000);
+}
+
+
+function pauseTimer() {
+
+    clearInterval(
+        timerInterval
+    );
+
+    timerRunning = false;
+
+    document.getElementById(
+        "timerMode"
+    ).textContent =
+        "Paused 😭";
+}
+
+
+function resetTimer() {
+
+    clearInterval(
+        timerInterval
+    );
+
+    timerRunning = false;
+
+    timerSeconds = 1500;
+
+    document.getElementById(
+        "timerMode"
+    ).textContent =
+        "Focus Mode";
+
+    updateTimerDisplay();
+}
+
+
+/* =====================================================
+   XP
+===================================================== */
+
+function addXP(amount) {
+
+    state.xp += amount;
+
+    saveState();
+
+}
+
+
+function getTotalChapters() {
+
+    return Object
+        .values(subjects)
+        .reduce(
+            (total, chapters) =>
+                total + chapters.length,
+            0
+        );
+}
+
+
+function getCompletedCount() {
+
+    return Object
+        .values(state.completed)
+        .filter(Boolean)
+        .length;
+}
+
+
+function calculateProgress() {
+
+    const total =
+        getTotalChapters();
+
+    const completed =
+        getCompletedCount();
+
+    return total
+        ? Math.round(
+            (completed / total)
+            * 100
+        )
+        : 0;
+}
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+function updateDashboard() {
+
+    const progress =
+        calculateProgress();
+
+    document.getElementById(
+        "progressNumber"
+    ).textContent =
+        progress + "%";
+
+    document.getElementById(
+        "overallProgress"
+    ).style.width =
+        progress + "%";
+
+    document.getElementById(
+        "xpText"
+    ).textContent =
+        state.xp + " XP";
+
+    const xpLevel =
+        state.xp % 100;
+
+    document.getElementById(
+        "xpFill"
+    ).style.width =
+        xpLevel + "%";
+
+    renderSubjects();
+}
+
+
+/* =====================================================
+   SUBJECTS
+===================================================== */
+
+function renderSubjects() {
+
+    const container =
+        document.getElementById(
+            "subjectList"
+        );
+
+    container.innerHTML = "";
+
+    Object
+        .entries(subjects)
+        .forEach(
+            ([subject, chapters]) => {
+
+                const completed =
+                    chapters.filter(
+                        chapter =>
+                            state.completed[
+                                subject + "|" + chapter
+                            ]
+                    ).length;
+
+                const percentage =
+                    Math.round(
+                        (completed /
+                            chapters.length)
+                        * 100
+                    );
+
+                const div =
+                    document.createElement(
+                        "div"
+                    );
+
+                div.className =
+                    "subject";
+
+                div.innerHTML = `
+
+                    <div class="subject-left">
+
+                        <div class="subject-icon">
+                            ${subjectIcons[subject]}
+                        </div>
+
+                        <div>
+
+                            <div class="subject-name">
+                                ${subject}
+                            </div>
+
+                            <div class="subject-progress">
+                                ${completed}/${chapters.length}
+                                chapters
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        ${percentage}%
+                    </strong>
+
+                `;
+
+                container.appendChild(div);
+            }
+        );
+}
+
+
+/* =====================================================
+   CHAPTER DROPDOWN
+===================================================== */
+
+function populateSubjects() {
+
+    const select =
+        document.getElementById(
+            "subjectSelect"
+        );
+
+    select.innerHTML = "";
+
+    Object
+        .keys(subjects)
+        .forEach(subject => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                subject;
+
+            option.textContent =
+                subject;
+
+            select.appendChild(
+                option
+            );
+
+        });
+}
+
+
+/* =====================================================
+   CHAPTER RENDER
+===================================================== */
+
+function renderChapters() {
+
+    const subject =
+        document.getElementById(
+            "subjectSelect"
+        ).value;
+
+    const container =
+        document.getElementById(
+            "chapterGrid"
+        );
+
+    container.innerHTML = "";
+
+    subjects[subject]
+        .forEach(
+            (chapter, index) => {
+
+                const key =
+                    subject +
+                    "|" +
+                    chapter;
+
+                const completed =
+                    !!state.completed[key];
+
+                const div =
+                    document.createElement(
+                        "div"
+                    );
+
+                div.className =
+                    "chapter " +
+                    (
+                        completed
+                        ? "completed"
+                        : ""
+                    );
+
+                div.innerHTML = `
+
+                    <div class="chapter-title">
+                        ${index + 1}. ${chapter}
+                    </div>
+
+                    <div class="chapter-status">
+
+                        ${
+                            completed
+                            ? "✅ Completed"
+                            : "📌 Not completed"
+                        }
+
+                    </div>
+
+                    <button
+                        onclick="toggleChapter(${JSON.stringify(key)})">
+
+                        ${
+                            completed
+                            ? "↩ Mark incomplete"
+                            : "✓ Mark complete"
+                        }
+
+                    </button>
+
+                `;
+
+                container.appendChild(
+                    div
+                );
+            }
+        );
+}
+
+
+/* =====================================================
+   CHAPTER COMPLETE
+===================================================== */
+
+function toggleChapter(key) {
+
+    const wasCompleted =
+        !!state.completed[key];
+
+    state.completed[key] =
+        !wasCompleted;
+
+    if (!wasCompleted) {
+
+        addXP(20);
+
+        showToast(
+            "CHAPTER DEFEATED 💀 +20 XP"
+        );
+
+    } else {
+
+        showToast(
+            "Chapter respawned 😭"
+        );
+    }
+
+    saveState();
+
+    renderChapters();
+}
+
+
+/* =====================================================
+   NOTES
+===================================================== */
+
+function saveNotes() {
+
+    state.notes =
+        document.getElementById(
+            "notesInput"
+        ).value;
+
+    localStorage.setItem(
+        "studyOS",
+        JSON.stringify(state)
+    );
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimeout;
+
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+    toast.textContent =
+        message;
+
+    toast.classList.add(
+        "show"
+    );
+
+    clearTimeout(
+        toastTimeout
+    );
+
+    toastTimeout =
+        setTimeout(() => {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        }, 2600);
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function scrollToSection(id) {
+
+    const element =
+        document.getElementById(id);
+
+    if (!element)
+        return;
+
+    element.scrollIntoView({
+        behavior:
+            "smooth",
+        block:
+            "start"
+    });
+}
+
+
+/* =====================================================
+   GREETING
+===================================================== */
+
+function updateGreeting() {
+
+    const hour =
+        new Date().getHours();
+
+    let greeting;
+
+    if (hour < 12) {
+
+        greeting =
+            "Good morning bestie ☀️";
+
+    } else if (hour < 18) {
+
+        greeting =
+            "Hey bestie 👋";
+
+    } else {
+
+        greeting =
+            "Good evening bestie 🌙";
+
+    }
+
+    document.getElementById(
+        "greeting"
+    ).textContent =
+        greeting;
+}
+
+
+/* =====================================================
+   INITIALISE
+===================================================== */
+
+function initialise() {
+
+    document.getElementById(
+        "notesInput"
+    ).value =
+        state.notes || "";
+
+    populateSubjects();
+
+    renderChapters();
+
+    updateDashboard();
+
+    updateCountdown();
+
+    updateGreeting();
+
+    newCoachMessage();
+
+    newBreak();
+
+    updateTimerDisplay();
+}
+
+
+/* =====================================================
+   LIVE DASHBOARD UPDATES
+===================================================== */
+
+/*
+   Countdown updates every second.
+   This means changing the exam date immediately
+   affects the dashboard.
+*/
+
+setInterval(
+    updateCountdown,
+    1000
+);
+
+
+/*
+   Coach automatically reacts to the exam date.
+*/
+
+setInterval(
+    () => {
+
+        const message =
+            getExamMessage();
+
+        if (message) {
+
+            document.getElementById(
+                "coachMessage"
+            ).textContent =
+                message;
+
+        }
+
+    },
+    30000
+);
+
+
+/* =====================================================
+   START APP
+===================================================== */
+
+initialise();
+
+</script>
+
+</body>
+</html>
+```
+
